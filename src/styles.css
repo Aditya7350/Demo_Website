@@ -1,0 +1,71 @@
+
+/* layout: blue hero with three packs on a shelf, then one colour band per product, then contact */
+:root{color-scheme:light;--ink:#10254a;--blue:#1747a6;--milk:#f6f9ff;--mango:#ffb21c;--mint:#dcefe6;--white:#fff;
+--d:'Fraunces',Georgia,serif;--b:'Figtree',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--milk);color:var(--ink);font:400 17px/1.6 var(--b)}
+.w{max-width:1040px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:18px}
+nav b{font:800 22px var(--d)} nav a{white-space:nowrap;color:inherit;text-decoration:none;font-weight:600;margin-right:18px}
+a:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
+.hero{background:var(--blue);color:var(--white)}
+.hero .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:end;padding-block:56px 0}
+.hero .copy{padding-bottom:56px}
+h1{font:800 clamp(40px,7vw,72px)/1.04 var(--d);margin:0 0 18px;text-wrap:balance}
+h2{font:600 clamp(30px,4.5vw,44px)/1.15 var(--d);margin:0 0 12px}
+.btn{display:inline-block;background:var(--mango);color:var(--ink);padding:13px 26px;border-radius:40px;font-weight:600;text-decoration:none}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:4%;border-bottom:14px solid var(--ink)}
+.shelf svg{width:30%;height:auto}
+section .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center;padding-block:64px}
+section svg{width:min(220px,60%);margin:auto;display:block}
+#powder{background:var(--mint)} #shake{background:var(--mango)}
+ul{padding-left:18px;margin:14px 0 0}
+footer{background:var(--ink);color:var(--white)} footer .w{padding-block:56px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 75% 45%,#3f7ae0,#1747a6 55%,#0d2f78)}
+.hero nav,.hero .grid{position:relative;z-index:2}
+.badge{display:inline-block;border:2px solid var(--mango);color:var(--mango);border-radius:30px;padding:3px 16px;font-weight:600;margin-bottom:16px;animation:pulse 2s infinite}
+h1 span{display:inline-block;animation:rise .8s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*.15s)}
+h1 em{font-style:normal;color:var(--mango)}
+.shelf svg{animation:drop 1s cubic-bezier(.3,1.5,.5,1) backwards,float 3.5s ease-in-out 1.2s infinite;filter:drop-shadow(0 14px 14px #0006)}
+.shelf svg:nth-child(2){width:36%;animation-delay:.2s,1.8s}.shelf svg:nth-child(3){animation-delay:.4s,2.3s}
+.dot{position:absolute;bottom:-40px;border-radius:50%;background:#fff3;animation:bubble linear infinite}
+.wave{display:block;width:200%;height:60px;animation:slide 8s linear infinite;position:relative;z-index:1;margin-top:-12px}
+.band{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font:600 24px var(--d);padding-block:14px}
+.band div{display:inline-block;animation:march 18s linear infinite}
+@keyframes march{to{transform:translateX(-100%)}}
+.band span{margin-right:36px}.band span::after{content:"\2726";color:var(--mango);margin-left:36px}
+section{overflow:hidden}
+section svg{animation:float 4s ease-in-out infinite;transition:scale .3s,rotate .3s}
+section svg:hover{scale:1.1;rotate:-5deg}
+section.in h2,section.in p,section.in ul{animation:rise .8s ease backwards}
+section.in p{animation-delay:.15s}section.in ul{animation-delay:.3s}
+.btn{transition:transform .2s;animation:pulse 2s infinite}.btn:hover{transform:translateY(-4px) scale(1.05)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-220px) rotate(-12deg)}}
+@keyframes float{50%{translate:0 -14px;transform:rotate(2deg)}}
+@keyframes bubble{to{transform:translateY(-900px);opacity:0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #ffb21c00}0%,100%{box-shadow:0 0 0 0 #ffb21c66}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+form{display:grid;gap:12px;min-width:0}
+input,textarea{font:inherit;width:100%;box-sizing:border-box;padding:12px 14px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
+button.btn{border:0;font:600 17px var(--b);cursor:pointer;justify-self:start}
+button:disabled{opacity:.6}
+.trap{position:absolute;left:-9999px}
+.stage{height:320vh;color:#fff}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.flood{position:absolute;inset:0;clip-path:circle(0 at 70% 55%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.flood.on{clip-path:circle(150% at 70% 55%)}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.giant{position:absolute;top:12%;left:0;right:0;text-align:center;font:800 17vw/1 var(--d);color:#ffffff1f;white-space:nowrap;animation:rise .8s ease}
+.pin .top{position:relative;display:flex}
+.story{position:absolute;top:22%;left:max(20px,calc((100% - 1040px)/2));max-width:380px;animation:rise .7s ease;pointer-events:none;text-shadow:0 2px 12px #0005}
+.story .btn{pointer-events:auto;text-shadow:none}
+.picker{position:absolute;bottom:20px;left:0;right:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px}
+.picker button{font:600 15px var(--b);padding:10px 18px;border-radius:30px;border:0;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px #0004}
+.picker button[aria-pressed=true]{background:var(--ink);color:#fff}
+.picker small{flex-basis:100%;text-align:center;color:var(--ink);font-weight:600}
+.fallback{position:absolute;right:12%;top:30%;width:min(220px,40%)}
+@media(max-width:760px){.story{top:13%;right:20px}.story h1{margin-bottom:6px}.story p{margin:0 0 10px}}
